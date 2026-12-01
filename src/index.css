@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fffdf2;
+  --color-ink: #000000;
+  --color-cobalt: #106ebe;
+  --color-mint: #0ffcbe;
+
+  --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
+  --font-body: "Merriweather", Georgia, serif;
+
+  --shadow-soft: 0 24px 60px -28px rgb(0 0 0 / 0.35);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-cobalt);
+    outline-offset: 3px;
+  }
+
+  /* Contorno de foco com contraste sobre fundos escuros */
+  .sobre-preto :focus-visible {
+    outline-color: var(--color-mint);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .botao {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-colors;
+  }
+
+  .botao-preto {
+    @apply bg-ink text-cream hover:bg-cobalt;
+  }
+
+  .botao-suave {
+    @apply bg-ink/6 text-ink hover:bg-mint;
+  }
+
+  .rotulo {
+    @apply text-[0.65rem] font-bold tracking-[0.14em] text-cobalt uppercase;
+  }
+
+  .pendente {
+    @apply italic underline decoration-dotted underline-offset-4;
+  }
+}
